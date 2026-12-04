@@ -1,0 +1,67 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/Player.gd" id="1_pl"]
+[ext_resource type="Script" path="res://scripts/ChudjakLimbs.gd" id="2_limbs"]
+[ext_resource type="Texture2D" path="res://assets/sprites/chudjak_head.png" id="3_head"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pl"]
+size = Vector2(28, 36)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 2
+collision_mask = 1
+floor_snap_length = 6.0
+script = ExtResource("1_pl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_pl")
+
+[node name="VisualRoot" type="Node2D" parent="."]
+
+[node name="Limbs" type="Node2D" parent="VisualRoot"]
+script = ExtResource("2_limbs")
+
+[node name="HeadSprite" type="Sprite2D" parent="VisualRoot"]
+position = Vector2(0, -13)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("3_head")
+
+[node name="WallRayLeft" type="RayCast2D" parent="."]
+target_position = Vector2(-18, 0)
+collision_mask = 1
+
+[node name="WallRayRight" type="RayCast2D" parent="."]
+target_position = Vector2(18, 0)
+collision_mask = 1
+
+[node name="SplatParticles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 26
+lifetime = 0.45
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 900)
+initial_velocity_min = 140.0
+initial_velocity_max = 360.0
+scale_amount_min = 4.0
+scale_amount_max = 9.0
+color = Color(0.88, 0.12, 0.2, 1)
+
+[node name="DustParticles" type="CPUParticles2D" parent="."]
+position = Vector2(0, 14)
+emitting = false
+amount = 8
+lifetime = 0.25
+one_shot = true
+explosiveness = 0.9
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 150)
+initial_velocity_min = 35.0
+initial_velocity_max = 95.0
+scale_amount_min = 2.5
+scale_amount_max = 5.0
+color = Color(0.92, 0.88, 0.95, 0.7)

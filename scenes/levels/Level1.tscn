@@ -1,0 +1,163 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/LevelController.gd" id="1_lc"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="2_pl"]
+[ext_resource type="Script" path="res://scripts/CameraRig.gd" id="3_cam"]
+[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/SolidBlock.tscn" id="5_sb"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tile_factory.png" id="6_tf"]
+[ext_resource type="PackedScene" path="res://scenes/objects/Spike.tscn" id="7_sp"]
+[ext_resource type="PackedScene" path="res://scenes/objects/SawBlade.tscn" id="8_saw"]
+[ext_resource type="PackedScene" path="res://scenes/objects/HeartBonus.tscn" id="9_hb"]
+[ext_resource type="PackedScene" path="res://scenes/objects/RoxanaGoal.tscn" id="10_rg"]
+
+[node name="Level1" type="Node2D"]
+script = ExtResource("1_lc")
+level_number = 1
+pit_y = 920.0
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -5
+
+[node name="ColorRect" type="ColorRect" parent="Background"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.098, 0.055, 0.082, 1)
+
+[node name="AmbientSparks" type="CPUParticles2D" parent="Background"]
+position = Vector2(640, 740)
+amount = 28
+lifetime = 4.5
+emission_shape = 3
+emission_rect_extents = Vector2(660, 20)
+direction = Vector2(0, -1)
+spread = 20.0
+gravity = Vector2(0, -25)
+initial_velocity_min = 30.0
+initial_velocity_max = 75.0
+scale_amount_min = 2.0
+scale_amount_max = 4.5
+color = Color(1, 0.38, 0.35, 0.35)
+
+[node name="Hints" type="Node2D" parent="."]
+
+[node name="HintMove" type="Label" parent="Hints"]
+offset_left = 70.0
+offset_top = 450.0
+offset_right = 450.0
+offset_bottom = 510.0
+theme_override_colors/font_color = Color(0.9, 0.78, 0.85, 0.85)
+theme_override_font_sizes/font_size = 18
+text = "Прыгай через ловушки!
+Ускорение даёт длинный прыжок."
+
+[node name="HintWall" type="Label" parent="Hints"]
+offset_left = 1860.0
+offset_top = 475.0
+offset_right = 2130.0
+offset_bottom = 535.0
+theme_override_colors/font_color = Color(1, 0.85, 0.6, 0.9)
+theme_override_font_sizes/font_size = 18
+text = "Отталкивайся
+от стен вверх!"
+horizontal_alignment = 1
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="WallLeft" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(-32, 400)
+block_size = Vector2(64, 800)
+block_texture = ExtResource("6_tf")
+
+[node name="Floor1" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(256, 700)
+block_size = Vector2(512, 200)
+block_texture = ExtResource("6_tf")
+
+[node name="Floor2" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(896, 700)
+block_size = Vector2(512, 200)
+block_texture = ExtResource("6_tf")
+
+[node name="Step2" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(1088, 560)
+block_size = Vector2(128, 80)
+block_texture = ExtResource("6_tf")
+
+[node name="Floor3" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(1728, 680)
+block_size = Vector2(768, 240)
+block_texture = ExtResource("6_tf")
+
+[node name="ChimneyLeft" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(1888, 311)
+block_size = Vector2(64, 238)
+block_texture = ExtResource("6_tf")
+
+[node name="SecretLedge" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(1792, 224)
+block_size = Vector2(128, 64)
+block_texture = ExtResource("6_tf")
+
+[node name="ChimneyRight" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(2144, 496)
+block_size = Vector2(64, 608)
+block_texture = ExtResource("6_tf")
+
+[node name="UpperCatwalk" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(2400, 224)
+block_size = Vector2(448, 64)
+block_texture = ExtResource("6_tf")
+
+[node name="FinalPlatform" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(3072, 320)
+block_size = Vector2(512, 160)
+block_texture = ExtResource("6_tf")
+
+[node name="WallRight" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(3360, 200)
+block_size = Vector2(64, 400)
+block_texture = ExtResource("6_tf")
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Spike1" parent="Hazards" instance=ExtResource("7_sp")]
+position = Vector2(864, 600)
+
+[node name="Spike2" parent="Hazards" instance=ExtResource("7_sp")]
+position = Vector2(896, 600)
+
+[node name="Saw1" parent="Hazards" instance=ExtResource("8_saw")]
+position = Vector2(1600, 560)
+
+[node name="Saw2" parent="Hazards" instance=ExtResource("8_saw")]
+position = Vector2(2320, 192)
+patrol_offset = Vector2(170, 0)
+patrol_speed = 2.0
+
+[node name="HeartBonus" parent="." instance=ExtResource("9_hb")]
+position = Vector2(1792, 152)
+level_index = 1
+
+[node name="SplatLayer" type="Node2D" parent="."]
+
+[node name="RoxanaGoal" parent="." instance=ExtResource("10_rg")]
+position = Vector2(3160, 240)
+is_final_level = false
+callout_text = "Чуджак! Спаси меня!"
+
+[node name="Player" parent="." instance=ExtResource("2_pl")]
+position = Vector2(150, 555)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(150, 520)
+limit_left = 0
+limit_top = -120
+limit_right = 3392
+limit_bottom = 860
+script = ExtResource("3_cam")
+
+[node name="HUD" parent="." instance=ExtResource("4_hud")]
