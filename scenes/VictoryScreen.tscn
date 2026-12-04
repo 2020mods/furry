@@ -1,0 +1,172 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/VictoryScreen.gd" id="1_vs"]
+[ext_resource type="Texture2D" path="res://assets/sprites/chudjak_head.png" id="2_chud"]
+[ext_resource type="Texture2D" path="res://assets/sprites/roxana.png" id="3_rox"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.11, 0.06, 0.14, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.45, 0.72, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 32.0
+content_margin_top = 26.0
+content_margin_right = 32.0
+content_margin_bottom = 26.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_play"]
+bg_color = Color(0.84, 0.16, 0.34, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.75, 0.85, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.22, 0.13, 0.26, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9, 0.42, 0.62, 0.75)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+
+[node name="VictoryScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vs")
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09, 0.04, 0.09, 1)
+
+[node name="Confetti" type="CPUParticles2D" parent="."]
+position = Vector2(640, -20)
+amount = 55
+lifetime = 5.0
+emission_shape = 3
+emission_rect_extents = Vector2(640, 10)
+direction = Vector2(0, 1)
+spread = 30.0
+gravity = Vector2(0, 90)
+initial_velocity_min = 60.0
+initial_velocity_max = 150.0
+scale_amount_min = 4.0
+scale_amount_max = 8.0
+color = Color(1, 0.42, 0.75, 0.8)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.72, 1)
+theme_override_font_sizes/font_size = 38
+text = "РОКСАНА СПАСЕНА!"
+horizontal_alignment = 1
+
+[node name="DuoRow" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Chudjak" type="TextureRect" parent="Center/Card/VBox/DuoRow"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+texture = ExtResource("2_chud")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart" type="Label" parent="Center/Card/VBox/DuoRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.3, 0.55, 1)
+theme_override_font_sizes/font_size = 48
+text = "♥"
+
+[node name="Roxana" type="TextureRect" parent="Center/Card/VBox/DuoRow"]
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+texture = ExtResource("3_rox")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuoteLabel" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.96, 1)
+theme_override_font_sizes/font_size = 17
+text = "«Роксана в безопасности!»"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="StatsLabel" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.56, 1)
+theme_override_font_sizes/font_size = 18
+text = "Время: 00:00.0"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="ReplayBtn" type="Button" parent="Center/Card/VBox/Buttons"]
+custom_minimum_size = Vector2(210, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_play")
+text = "Сыграть ещё раз"
+
+[node name="MenuBtn" type="Button" parent="Center/Card/VBox/Buttons"]
+custom_minimum_size = Vector2(210, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "В главное меню"
+
+[connection signal="pressed" from="Center/Card/VBox/Buttons/ReplayBtn" to="." method="_on_replay_btn_pressed"]
+[connection signal="pressed" from="Center/Card/VBox/Buttons/MenuBtn" to="." method="_on_menu_btn_pressed"]

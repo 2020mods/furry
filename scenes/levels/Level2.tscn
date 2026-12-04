@@ -1,0 +1,174 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/LevelController.gd" id="1_lc"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="2_pl"]
+[ext_resource type="Script" path="res://scripts/CameraRig.gd" id="3_cam"]
+[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/SolidBlock.tscn" id="5_sb"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tile_forest.png" id="6_tf"]
+[ext_resource type="PackedScene" path="res://scenes/objects/Spike.tscn" id="7_sp"]
+[ext_resource type="PackedScene" path="res://scenes/objects/SawBlade.tscn" id="8_saw"]
+[ext_resource type="PackedScene" path="res://scenes/objects/MovingPlatform.tscn" id="9_mp"]
+[ext_resource type="PackedScene" path="res://scenes/objects/BouncePad.tscn" id="10_bp"]
+[ext_resource type="PackedScene" path="res://scenes/objects/HeartBonus.tscn" id="11_hb"]
+[ext_resource type="PackedScene" path="res://scenes/objects/RoxanaGoal.tscn" id="12_rg"]
+
+[node name="Level2" type="Node2D"]
+script = ExtResource("1_lc")
+level_number = 2
+pit_y = 920.0
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -5
+
+[node name="ColorRect" type="ColorRect" parent="Background"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.055, 0.082, 0.105, 1)
+
+[node name="Fireflies" type="CPUParticles2D" parent="Background"]
+position = Vector2(640, 360)
+amount = 30
+lifetime = 5.0
+emission_shape = 3
+emission_rect_extents = Vector2(660, 360)
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, -10)
+initial_velocity_min = 12.0
+initial_velocity_max = 35.0
+scale_amount_min = 2.5
+scale_amount_max = 5.0
+color = Color(0.45, 0.95, 0.72, 0.45)
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="WallLeft" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(-32, 400)
+block_size = Vector2(64, 800)
+block_texture = ExtResource("6_tf")
+
+[node name="StartFloor" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(224, 710)
+block_size = Vector2(448, 180)
+block_texture = ExtResource("6_tf")
+
+[node name="HighLedge" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(704, 452)
+block_size = Vector2(384, 64)
+block_texture = ExtResource("6_tf")
+
+[node name="MidTower" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(1480, 640)
+block_size = Vector2(240, 320)
+block_texture = ExtResource("6_tf")
+
+[node name="ShaftFloor" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(1712, 680)
+block_size = Vector2(224, 240)
+block_texture = ExtResource("6_tf")
+
+[node name="ShaftLeft" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(1568, 250)
+block_size = Vector2(64, 220)
+block_texture = ExtResource("6_tf")
+
+[node name="SecretLedge" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(1472, 172)
+block_size = Vector2(128, 64)
+block_texture = ExtResource("6_tf")
+
+[node name="ShaftRight" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(1856, 470)
+block_size = Vector2(64, 660)
+block_texture = ExtResource("6_tf")
+
+[node name="UpperBridge" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(2096, 172)
+block_size = Vector2(416, 64)
+block_texture = ExtResource("6_tf")
+
+[node name="BounceIsland" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(2720, 540)
+block_size = Vector2(160, 80)
+block_texture = ExtResource("6_tf")
+
+[node name="FinalAltar" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(3170, 420)
+block_size = Vector2(500, 160)
+block_texture = ExtResource("6_tf")
+
+[node name="WallRight" parent="Geometry" instance=ExtResource("5_sb")]
+position = Vector2(3452, 270)
+block_size = Vector2(64, 460)
+block_texture = ExtResource("6_tf")
+
+[node name="MovingPlatform1" parent="." instance=ExtResource("9_mp")]
+position = Vector2(960, 436)
+move_offset = Vector2(280, 0)
+speed = 1.4
+
+[node name="MovingPlatform2" parent="." instance=ExtResource("9_mp")]
+position = Vector2(2440, 220)
+move_offset = Vector2(0, 220)
+speed = 1.5
+
+[node name="BouncePad1" parent="." instance=ExtResource("10_bp")]
+position = Vector2(360, 620)
+
+[node name="BouncePad2" parent="." instance=ExtResource("10_bp")]
+position = Vector2(2720, 500)
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Spike1" parent="Hazards" instance=ExtResource("7_sp")]
+position = Vector2(688, 420)
+
+[node name="Spike2" parent="Hazards" instance=ExtResource("7_sp")]
+position = Vector2(720, 420)
+
+[node name="ShaftSpike1" parent="Hazards" instance=ExtResource("7_sp")]
+position = Vector2(1824, 340)
+rotation = -1.5708
+
+[node name="ShaftSpike2" parent="Hazards" instance=ExtResource("7_sp")]
+position = Vector2(1824, 308)
+rotation = -1.5708
+
+[node name="SawPit1" parent="Hazards" instance=ExtResource("8_saw")]
+position = Vector2(1060, 560)
+
+[node name="SawPit2" parent="Hazards" instance=ExtResource("8_saw")]
+position = Vector2(1220, 560)
+
+[node name="SawBridge" parent="Hazards" instance=ExtResource("8_saw")]
+position = Vector2(2040, 140)
+patrol_offset = Vector2(160, 0)
+patrol_speed = 1.9
+
+[node name="HeartBonus" parent="." instance=ExtResource("11_hb")]
+position = Vector2(1460, 100)
+level_index = 2
+
+[node name="SplatLayer" type="Node2D" parent="."]
+
+[node name="RoxanaGoal" parent="." instance=ExtResource("12_rg")]
+position = Vector2(3240, 340)
+is_final_level = false
+callout_text = "Чуджак, я здесь! Помоги!"
+
+[node name="Player" parent="." instance=ExtResource("2_pl")]
+position = Vector2(130, 575)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(130, 540)
+limit_left = 0
+limit_top = -120
+limit_right = 3484
+limit_bottom = 860
+script = ExtResource("3_cam")
+
+[node name="HUD" parent="." instance=ExtResource("4_hud")]

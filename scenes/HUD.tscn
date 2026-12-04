@@ -1,0 +1,359 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/HUD.gd" id="1_hud"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_left.png" id="2_left"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_right.png" id="3_right"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_jump.png" id="4_jump"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_sprint.png" id="5_sprint"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_topbar"]
+bg_color = Color(0.08, 0.05, 0.1, 0.72)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.11, 0.07, 0.14, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.92, 0.28, 0.48, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.24, 0.14, 0.28, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.4, 0.6, 0.8)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="TopBar" type="MarginContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 80.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+
+[node name="HBox" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+alignment = 1
+
+[node name="InfoBox" type="PanelContainer" parent="TopBar/HBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_topbar")
+
+[node name="VBox" type="VBoxContainer" parent="TopBar/HBox/InfoBox"]
+layout_mode = 2
+
+[node name="LevelLabel" type="Label" parent="TopBar/HBox/InfoBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.94, 1)
+theme_override_font_sizes/font_size = 18
+text = "Уровень 1"
+
+[node name="StatsRow" type="HBoxContainer" parent="TopBar/HBox/InfoBox/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="TimerLabel" type="Label" parent="TopBar/HBox/InfoBox/VBox/StatsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "⏱ 00:00.0"
+
+[node name="DeathLabel" type="Label" parent="TopBar/HBox/InfoBox/VBox/StatsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.5, 1)
+theme_override_font_sizes/font_size = 16
+text = "💀 0"
+
+[node name="HeartLabel" type="Label" parent="TopBar/HBox/InfoBox/VBox/StatsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.78, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+text = "♡ Сердце: нет"
+
+[node name="Spacer" type="Control" parent="TopBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Actions" type="HBoxContainer" parent="TopBar/HBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RestartBtn" type="Button" parent="TopBar/HBox/Actions"]
+custom_minimum_size = Vector2(58, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "↻"
+
+[node name="PauseBtn" type="Button" parent="TopBar/HBox/Actions"]
+custom_minimum_size = Vector2(58, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "❚❚"
+
+[node name="TouchControls" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftPad" type="Control" parent="TouchControls"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -170.0
+offset_right = 320.0
+offset_bottom = -20.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="LeftBtn" type="TouchScreenButton" parent="TouchControls/LeftPad"]
+position = Vector2(10, 12)
+scale = Vector2(1.25, 1.25)
+texture_normal = ExtResource("2_left")
+passby_press = true
+action = "move_left"
+visibility_mode = 0
+
+[node name="RightBtn" type="TouchScreenButton" parent="TouchControls/LeftPad"]
+position = Vector2(158, 12)
+scale = Vector2(1.25, 1.25)
+texture_normal = ExtResource("3_right")
+passby_press = true
+action = "move_right"
+visibility_mode = 0
+
+[node name="RightPad" type="Control" parent="TouchControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -175.0
+offset_right = -24.0
+offset_bottom = -15.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="SprintBtn" type="TouchScreenButton" parent="TouchControls/RightPad"]
+position = Vector2(20, 26)
+scale = Vector2(1.18, 1.18)
+texture_normal = ExtResource("5_sprint")
+passby_press = true
+action = "sprint"
+visibility_mode = 0
+
+[node name="SprintLabel" type="Label" parent="TouchControls/RightPad"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 135.0
+offset_right = 128.0
+offset_bottom = 158.0
+theme_override_colors/font_color = Color(0.8, 0.9, 1, 0.75)
+theme_override_font_sizes/font_size = 13
+text = "УСКОРЕНИЕ"
+horizontal_alignment = 1
+
+[node name="JumpBtn" type="TouchScreenButton" parent="TouchControls/RightPad"]
+position = Vector2(158, 4)
+scale = Vector2(1.22, 1.22)
+texture_normal = ExtResource("4_jump")
+passby_press = true
+action = "jump"
+visibility_mode = 0
+
+[node name="JumpLabel" type="Label" parent="TouchControls/RightPad"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 135.0
+offset_right = 288.0
+offset_bottom = 158.0
+theme_override_colors/font_color = Color(1, 0.8, 0.88, 0.85)
+theme_override_font_sizes/font_size = 13
+text = "ПРЫЖОК"
+horizontal_alignment = 1
+
+[node name="PausePanel" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.02, 0.05, 0.72)
+
+[node name="Center" type="CenterContainer" parent="PausePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="PausePanel/Center"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="PausePanel/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="PausePanel/Center/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.92, 1)
+theme_override_font_sizes/font_size = 30
+text = "ПАУЗА"
+horizontal_alignment = 1
+
+[node name="ResumeBtn" type="Button" parent="PausePanel/Center/Card/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Продолжить"
+
+[node name="RestartBtn" type="Button" parent="PausePanel/Center/Card/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Перезапустить уровень"
+
+[node name="AutoSprintBtn" type="Button" parent="PausePanel/Center/Card/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Авто-ускорение: ВЫКЛ"
+
+[node name="TouchToggleBtn" type="Button" parent="PausePanel/Center/Card/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Кнопки на экране: ВКЛ"
+
+[node name="MenuBtn" type="Button" parent="PausePanel/Center/Card/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "В главное меню"
+
+[node name="LevelClearPanel" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.02, 0.06, 0.78)
+
+[node name="Center" type="CenterContainer" parent="LevelClearPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="LevelClearPanel/Center"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="LevelClearPanel/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="LevelClearPanel/Center/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.72, 1)
+theme_override_font_sizes/font_size = 32
+text = "УРОВЕНЬ ПРОЙДЕН!"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="LevelClearPanel/Center/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 0.95, 1)
+theme_override_font_sizes/font_size = 18
+text = "Но Роксану утащили дальше!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="StatsLabel" type="Label" parent="LevelClearPanel/Center/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.62, 1)
+theme_override_font_sizes/font_size = 17
+text = "Время: 00:00.0 | Смерти: 0"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="LevelClearPanel/Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ReplayBtn" type="Button" parent="LevelClearPanel/Center/Card/VBox/Buttons"]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Переиграть"
+
+[node name="NextBtn" type="Button" parent="LevelClearPanel/Center/Card/VBox/Buttons"]
+custom_minimum_size = Vector2(220, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Дальше →"
+
+[connection signal="pressed" from="TopBar/HBox/Actions/RestartBtn" to="." method="_on_restart_btn_pressed"]
+[connection signal="pressed" from="TopBar/HBox/Actions/PauseBtn" to="." method="_on_pause_btn_pressed"]
+[connection signal="pressed" from="PausePanel/Center/Card/VBox/ResumeBtn" to="." method="_on_resume_btn_pressed"]
+[connection signal="pressed" from="PausePanel/Center/Card/VBox/RestartBtn" to="." method="_on_restart_btn_pressed"]
+[connection signal="pressed" from="PausePanel/Center/Card/VBox/AutoSprintBtn" to="." method="_on_auto_sprint_btn_pressed"]
+[connection signal="pressed" from="PausePanel/Center/Card/VBox/TouchToggleBtn" to="." method="_on_touch_toggle_btn_pressed"]
+[connection signal="pressed" from="PausePanel/Center/Card/VBox/MenuBtn" to="." method="_on_menu_btn_pressed"]
+[connection signal="pressed" from="LevelClearPanel/Center/Card/VBox/Buttons/ReplayBtn" to="." method="_on_replay_level_btn_pressed"]
+[connection signal="pressed" from="LevelClearPanel/Center/Card/VBox/Buttons/NextBtn" to="." method="_on_next_level_btn_pressed"]
